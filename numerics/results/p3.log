@@ -1,0 +1,37 @@
+case 3,1,24,8,2 unknowns 3067
+  step   0  residual 25.179  volume (action) 0.1885  volume (direct) 0.1885     0 s
+  step  10  residual 1.825  volume (action) 0.1762  volume (direct) 0.1540     4 s
+  step  20  residual 0.865  volume (action) 0.1670  volume (direct) 0.1426     7 s
+  step  30  residual 0.523  volume (action) 0.1647  volume (direct) 0.1377     9 s
+  step  40  residual 0.391  volume (action) 0.1641  volume (direct) 0.1356    11 s
+  step  50  residual 0.348  volume (action) 0.1640  volume (direct) 0.1350    14 s
+  step  60  residual 0.333  volume (action) 0.1640  volume (direct) 0.1351    16 s
+ROW 3,1,24,8,2     residual 0.333  volume (action) 0.1640  volume (direct) 0.1351  at step 60
+case 3,1,24,12,3 unknowns 4807
+  step   0  residual 23.875  volume (action) 0.1598  volume (direct) 0.1598     0 s
+  step  10  residual 4.681  volume (action) 0.1853  volume (direct) 0.1552     6 s
+  step  20  residual 3.568  volume (action) 0.1811  volume (direct) 0.1520    10 s
+  step  30  residual 2.672  volume (action) 0.1775  volume (direct) 0.1485    15 s
+  step  40  residual 1.859  volume (action) 0.1747  volume (direct) 0.1451    19 s
+  step  50  residual 0.731  volume (action) 0.1699  volume (direct) 0.1388    23 s
+  step  60  residual 1.099  volume (action) 0.1674  volume (direct) 0.1349    27 s
+ROW 3,1,24,12,3    residual 0.731  volume (action) 0.1699  volume (direct) 0.1388  at step 50
+case 3,1,36,16,4 unknowns 14657
+  step   0  residual 19.955  volume (action) 0.1639  volume (direct) 0.1639     0 s
+  step  10  residual 5.195  volume (action) 0.1892  volume (direct) 0.1638    19 s
+  step  20  residual 5.480  volume (action) 0.1866  volume (direct) 0.1637    37 s
+  step  30  residual 5.228  volume (action) 0.1840  volume (direct) 0.1631    57 s
+  step  40  residual 4.824  volume (action) 0.1813  volume (direct) 0.1621    77 s
+  step  50  residual 4.123  volume (action) 0.1773  volume (direct) 0.1598    98 s
+  step  60  residual 3.456  volume (action) 0.1741  volume (direct) 0.1574   120 s
+  step  70  residual 2.839  volume (action) 0.1715  volume (direct) 0.1551   140 s
+  step  80  residual 2.290  volume (action) 0.1695  volume (direct) 0.1530   163 s
+  step  90  residual 1.809  volume (action) 0.1679  volume (direct) 0.1511   184 s
+  step 100  residual 1.393  volume (action) 0.1666  volume (direct) 0.1494   204 s
+  step 110  residual 1.036  volume (action) 0.1655  volume (direct) 0.1478   223 s
+  step 120  residual 0.742  volume (action) 0.1647  volume (direct) 0.1465   259 s
+  step 130  residual 0.530  volume (action) 0.1639  volume (direct) 0.1453   302 s
+  step 140  residual 0.434  volume (action) 0.1634  volume (direct) 0.1442   340 s
+  step 150  residual 0.461  volume (action) 0.1629  volume (direct) 0.1433   366 s
+  step 160  residual 0.557  volume (action) 0.1625  volume (direct) 0.1424   392 s
+ROW 3,1,36,16,4    residual 0.434  volume (action) 0.1634  volume (direct) 0.1442  at step 140

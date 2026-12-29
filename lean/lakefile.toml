@@ -1,0 +1,16 @@
+name = "EinsteinS4"
+version = "0.1.0"
+description = "Algebra and numerical part of an explicit volume bound for non-round Einstein metrics on the 4-sphere"
+keywords = ["math", "differential geometry", "Einstein metrics"]
+defaultTargets = ["EinsteinS4"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "EinsteinS4"

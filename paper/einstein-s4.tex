@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amssymb,mathtools,booktabs,enumitem}
+\usepackage[margin=2.9cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An explicit volume gap for Einstein metrics on the 4-sphere},pdfauthor={Shaolun Zheng}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[lemma]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{step}{Step}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Wp}{W^+}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+% average over M
+\newcommand{\avg}{\int}
+
+\title[An explicit volume gap for Einstein metrics on $S^4$]{An explicit volume gap\\ for Einstein metrics on the 4-sphere}
+\author{Shaolun Zheng}
+\date{29 December 2026}
+\subjclass[2020]{Primary 53C25; Secondary 53C21, 53C20}
+\keywords{Einstein metric, 4-sphere, homology sphere, volume, gap theorem, Weyl curvature}
+
+\begin{document}
+
+\begin{abstract}
+Let $g$ be an Einstein metric on $S^4$ with $\Ric(g)=3g$ that is not round, and let $V_0=8\pi^2/3$ be the volume of the round sphere. Gursky proved that $\Vol(g)<\frac13V_0$, and Akutagawa, Endo and Seshadri lowered this bound by an amount that is not explicit. We prove that
+\[
+\Vol(g)<\Bigl(\frac13-4\cdot10^{-7}\Bigr)V_0 .
+\]
+The bound holds on every smooth integral homology $4$-sphere. The proof uses only explicit inequalities and no compactness argument. We also recall why the largest volume of a non-round Einstein metric is attained if there is one, and we give a heuristic asymptotic formula and numerical evidence that suggest a value of about $\frac16V_0$ for it.
+\end{abstract}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Origin and status of this paper.} The results in this paper were found by Claude (Claude Opus~5.6), an AI model made by Anthropic, in a conversation with the author, who set the task. Claude also wrote the text and the accompanying code. The paper has not been peer reviewed, and no expert has checked it yet. Theorem~\ref{thm:gap} is proved here. Theorem~\ref{thm:compact} is known. Section~\ref{sec:examples} contains heuristic calculations and numerical evidence, not proofs. Section~\ref{sec:checks} says what was verified by computer. Corrections are welcome at \url{https://github.com/shaolunzheng/einstein-s4}.}}
+
+\section{Introduction}
+
+It is a classical question whether every Einstein metric on $S^4$ is round. Two preprints of December 2026, by Liu, Tan, Yan and Zhang~\cite{LTYZ} and by Li and Sun~\cite{LiSun}, construct non-round examples with $\Ric(g)=3g$ whose volumes tend to $0$. This paper is about the other end of the range: how large can the volume of a non-round Einstein metric on $S^4$ be?
+
+Write $V_0=\frac{8\pi^2}{3}$ for the volume of the unit sphere $S^4$. By Bishop's inequality, a metric with $\Ric(g)=3g$ has volume at most $V_0$. Gursky~\cite{Gursky} showed that the volume of a non-round Einstein metric on $S^4$ is less than $\frac13V_0$. Akutagawa, Endo and Seshadri~\cite{AES} proved that $\frac13$ can be replaced by $\frac13-\eps_1$ for some $\eps_1>0$; see also Gursky and Malchiodi~\cite{GM}. Their argument is by contradiction and compactness, so it gives no value for~$\eps_1$. We know of no explicit value in the literature.
+
+\begin{theorem}\label{thm:gap}
+Let $M$ be a closed smooth $4$-manifold with the integral homology of $S^4$, and let $g$ be a metric on $M$ with $\Ric(g)=3g$. If $(M,g)$ is not isometric to the round sphere, then
+\[
+\Vol(M,g)<\Bigl(\frac13-4\cdot10^{-7}\Bigr)V_0 .
+\]
+\end{theorem}
+
+The constant is certainly not optimal. The point is that it is explicit, and that the proof shows which quantities control it.
+
+The second statement is recorded for context.
+
+\begin{theorem}\label{thm:compact}
+Let $v>0$. The metrics $g$ with $\Ric(g)=3g$ and $\Vol(g)\ge v$ on integral homology $4$-spheres form a compact set in the $C^\infty$ topology, up to diffeomorphism. Only finitely many diffeomorphism types and finitely many volumes occur. In particular, if there is a non-round metric with $\Ric(g)=3g$ on such a manifold $M$, then the volumes of these metrics have a largest element.
+\end{theorem}
+
+On $S^4$ this is due to Akutagawa, Endo and Seshadri~\cite{AES}. For homology spheres one also has to exclude Ricci-flat bubbles. This was done by H.~Liu~\cite[Proposition~4.4.6]{HLiu} and, in recent preprints, by Loren~\cite[Theorem~6.1]{Loren} and Lai~\cite{Lai}. So nothing in Theorem~\ref{thm:compact} should be considered new. We include a short proof in Section~\ref{sec:compact}.
+
+If the examples in~\cite{LTYZ,LiSun} are correct, then the largest volume of a non-round Einstein metric on $S^4$ exists. We do not know it. In Section~\ref{sec:examples} we estimate the volumes of the known examples heuristically and look numerically for the largest member of the family. This suggests the following.
+
+\begin{conjecture}\label{conj}
+The largest volume of a non-round metric on $S^4$ with $\Ric(g)=3g$ is attained by the member $p=3$ of the family in Section~\ref{sec:examples}, and it is approximately $\frac16V_0$.
+\end{conjecture}
+
+The evidence is limited. Even the existence of the metric with $p=3$ is not proved, and metrics outside this family were not examined.
+
+\subsection*{Idea of the proof of Theorem~\ref{thm:gap}}
+Gursky's inequality is an equality only if the self-dual Weyl curvature $\Wp$ is parallel, with eigenvalues $-1,-1,2$. If the volume is close to $\frac13V_0$, then $\Wp$ is close to this model on average. On the other hand, a homology $4$-sphere has no almost complex structure. This forces the largest eigenvalue of $\Wp$ to be double at some point, and there $\Wp$ is far from the model. A bound for $\nabla\Wp$ spreads this over a ball around that point, which contradicts the closeness on average. The gradient bound comes from mean value inequalities whose constants depend only on $\Ric=3g$. So no curvature bound has to be assumed, and bubbles need no separate treatment.
+
+\subsection*{Conventions}
+$M$ is a closed oriented $4$-manifold with $\Ric(g)=3g$, so the scalar curvature is $12$. We put $V=\Vol(M,g)$. \emph{All integrals over $M$ and its subsets are divided by $V$}, and $\abs{\Omega}$ denotes the normalised volume of $\Omega\subset M$. Norms $\norm{\cdot}_p$ refer to this probability measure. The curvature operator is normalised to be the identity on the unit sphere. It acts on $\Lambda^\pm$ as $1+W^\pm$, where $W^\pm$ is symmetric and trace-free, and $\abs{W^\pm}^2$ is the sum of the squares of its eigenvalues. For example, $S^2\times S^2$ with $\Ric=3g$ has $W^\pm=\diag(-1,-1,2)$.
+
+\section{Preliminaries}
+
+\subsection{The volume and the Weyl curvature}
+The Gauss--Bonnet and signature formulas read
+\[
+8\pi^2\chi(M)=V\avg_M\bigl(\abs{\Wp}^2+\abs{W^-}^2+6\bigr),\qquad 12\pi^2\tau(M)=V\avg_M\bigl(\abs{\Wp}^2-\abs{W^-}^2\bigr).
+\]
+Let $M$ be a homology $4$-sphere, so $\chi=2$ and $\tau=0$. The two Weyl integrals are equal. If they vanish, then $g$ has constant curvature, and since $M$ is orientable with $\chi(M)=2$, it is the round sphere. From now on $g$ is not round. Define $\eta>-1$ by
+\begin{equation}\label{eq:eta}
+\avg_M\abs{\Wp}^2=6(1+\eta)^2.
+\end{equation}
+Since $6V_0=16\pi^2$, the Gauss--Bonnet formula becomes
+\begin{equation}\label{eq:volume}
+\nu\coloneqq\frac{V_0}{V}=1+2(1+\eta)^2 .
+\end{equation}
+Theorem~\ref{thm:gap} follows from $\eta>10^{-6}$, because then $\nu>3+4\cdot10^{-6}$ and $1/\nu<\frac13-4\cdot10^{-7}$.
+
+\subsection{Trace-free symmetric matrices}
+Let $\OO$ be the set of symmetric $3\times3$ matrices with eigenvalues $-1,-1,2$.
+
+\begin{lemma}\label{lem:algebra}
+Let $W,X$ be trace-free symmetric $3\times3$ matrices, let $u=\abs W$, and let $\lambda$ be the largest eigenvalue of~$W$. Define $\varphi\in[-1,1]$ by $\det W=\varphi\,u^3/(3\sqrt6)$, with $\varphi=1$ if $W=0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{it:det} Such a $\varphi$ exists, that is, $54(\det W)^2\le u^6$.
+\item\label{it:tr} $\abs{\tr(WX^2)}\le\frac1{\sqrt6}\abs W\abs X^2$.
+\item\label{it:dist} $\dist(W,\OO)^2=u^2+6-6\lambda\le(u-\sqrt6)^2+\frac{\sqrt6}{2}\,u(1-\varphi)$.
+\item\label{it:double} If the largest eigenvalue of $W$ is not simple, then $\dist(W,\OO)\ge3/\sqrt2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If the eigenvalues are $a,b,c$, then $u^6-54(abc)^2=2\bigl((a-b)(b-c)(c-a)\bigr)^2$ because $a+b+c=0$. This proves~\ref{it:det}. For~\ref{it:tr} note that $\tr X^4=\frac12\abs X^4$. So the trace-free part $X^2-\frac13\abs X^2$ has squared norm $\frac16\abs X^4$, and the Cauchy--Schwarz inequality applies.
+
+For~\ref{it:dist}, the largest inner product of $W$ with an element of $\OO$ is $3\lambda$: it is $2\lambda$ minus the sum of the other two eigenvalues, which is~$-\lambda$. Write $\lambda=\frac{2u}{\sqrt6}\cos\theta$ with $\theta\in[0,\pi/3]$. Then $\varphi=\cos3\theta$, and $1-\cos3\theta=(1-\cos\theta)(1+2\cos\theta)^2\ge4(1-\cos\theta)$. Hence $u^2+6-6\lambda=(u-\sqrt6)^2+2\sqrt6\,u(1-\cos\theta)$ is bounded as claimed. In~\ref{it:double} the eigenvalues are $-2t,t,t$ with $t\ge0$, and $6t^2+6-6t\ge\frac92$.
+\end{proof}
+
+\subsection{Differential inequalities}\label{sec:formulas}
+Let $u=\abs{\Wp}$. Since $g$ is Einstein, $\delta\Wp=0$ and (see~\cite{Derdzinski,GL})
+\begin{equation}\label{eq:weitz}
+\Delta\Wp=6\Wp-6(\Wp)^2+2u^2,\qquad \tfrac12\Delta u^2=\abs{\nabla\Wp}^2+6u^2-18\det\Wp ,
+\end{equation}
+and the refined Kato inequality $\abs{\nabla\Wp}^2\ge\frac53\abs{\nabla u}^2$ holds where $u>0$. In particular,
+\begin{equation}\label{eq:u}
+\Delta u\ge6u-\sqrt6\,u^2
+\end{equation}
+in the sense of distributions on~$M$.
+
+\begin{lemma}\label{lem:f}
+The function $f=u^{1/3}$ satisfies $\norm{\nabla f}_2^2+2\norm f_2^2\le\frac{\sqrt6}{3}\avg_M\varphi f^5$.
+\end{lemma}
+
+\begin{proof}
+Where $u>0$, \eqref{eq:weitz} and the Kato inequality give $u\Delta u\ge\frac23\abs{\nabla u}^2+6u^2-\sqrt6\,\varphi u^3$. Hence $\Delta f=\frac13u^{-5/3}\bigl(u\Delta u-\frac23\abs{\nabla u}^2\bigr)\ge2f-\frac{\sqrt6}{3}\varphi uf$. Multiply by $(f-\eps)^+$, integrate by parts over $\{f>\eps\}$ for regular values $\eps$ of $f$, and let $\eps\to0$.
+\end{proof}
+
+\begin{lemma}\label{lem:bochner}
+The function $w=\abs{\nabla\Wp}^2$ satisfies $\frac12\Delta w\ge(3-\alpha u)\,w$ with $\alpha=2\sqrt6+4.51$.
+\end{lemma}
+
+\begin{proof}
+Let $F_{ab}$ be the curvature of the bundle $S^2_0\Lambda^+$ that contains $\Wp$. For an Einstein metric it is divergence-free. Commuting derivatives twice and using $\Ric=3g$, we get
+\[
+\tfrac12\Delta w=\abs{\nabla^2\Wp}^2+\langle\nabla\Wp,\nabla\Delta\Wp\rangle+3w+2\sum_{a,b}\langle\nabla_b\Wp,F_{ab}\nabla_a\Wp\rangle .
+\]
+By \eqref{eq:weitz} and Lemma~\ref{lem:algebra}\ref{it:tr} the second term is $6w-12\sum_a\tr\bigl(\Wp(\nabla_a\Wp)^2\bigr)\ge(6-2\sqrt6\,u)w$.
+
+For the last term, choose an orthogonal basis $\omega_1,\omega_2,\omega_3$ of $\Lambda^+$ that diagonalises $\Wp$, with eigenvalues $\lambda_i$, normalised so that the corresponding endomorphisms $I_i$ of $TM$ satisfy $I_i^2=-1$. Then $F=\sum_i(1+\lambda_i)\,\omega_i\otimes T_i$, where $T_1,T_2,T_3$ generate the representation of $\mathfrak{so}(3)$ on trace-free symmetric matrices, which has spin~$2$. The complexification of $TM$ consists of two copies of the representation of spin~$\frac12$. So up to sign the last term is
+\[
+4\Bigl\langle\nabla\Wp,\sum_i(1+\lambda_i)\,s_i\otimes t_i\,\nabla\Wp\Bigr\rangle ,
+\]
+where $s_i$ and $t_i$ are the self-adjoint spin operators of spin $\frac12$ and~$2$. The operator $\sum_is_i\otimes t_i$ has the eigenvalues $1$ and $-\frac32$, which contributes at least $-6w$.
+
+It remains to bound $O=\sum_i\lambda_is_i\otimes t_i$, where we may assume $\sum\lambda_i^2=1$. From $s_is_j=\frac14\delta_{ij}+\frac i2\sum_k\epsilon_{ijk}s_k$ we get
+\[
+O^2=\tfrac14\sum_i\lambda_i^2t_i^2-\tfrac12\bigl(\lambda_2\lambda_3\,s_1t_1+\lambda_3\lambda_1\,s_2t_2+\lambda_1\lambda_2\,s_3t_3\bigr).
+\]
+We have $0\le t_i^2\le4$ and $\sum t_i^2=6$, so the first sum is at most $4a+2b$, where $a\ge b$ are the two largest numbers~$\lambda_i^2$. Since the $\lambda_i$ have sum $0$, we have $a\le\frac23$, and so $4a+2b\le2+2a\le\frac{10}3$. Also $\norm{s_it_i}\le1$, and the squares of the three products $\lambda_i\lambda_j$ have sum~$\frac14$, so the bracket has norm at most $\frac{\sqrt3}2$. Hence $\norm O^2\le\frac{10}{12}+\frac{\sqrt3}4$ and $4\norm O\le4.51$. Altogether $\frac12\Delta w\ge(6-2\sqrt6\,u+3-6-4.51\,u)w$.
+\end{proof}
+
+\subsection{Comparison geometry}
+Let $v(r)=\frac14(1-\cos r)^2(2+\cos r)$ be the volume of a ball of radius $r$ in the unit sphere $S^4$, divided by $V_0$. For $0<r<\frac\pi2$ put $L=-\log\cos r$. Then $1-L\le\cos r\le1-L+\frac12L^2$, because $\cos r=e^{-L}$, and it follows that
+\begin{equation}\label{eq:cap}
+v(r)\ge\tfrac34L^2\bigl(1-\tfrac43L\bigr)\qquad\text{for }0<L\le\tfrac12 .
+\end{equation}
+By the theorem of Bishop and Gromov, $v(r)\le\abs{B_r(x)}\le\nu\,v(r)$ for every ball in $M$.
+
+\begin{lemma}[Mean value inequality]\label{lem:mean}
+Let $h\ge0$ be a Lipschitz function on $M$ with $\Delta h\le k$ in the sense of distributions, where $k\ge0$, and suppose that $h(x_0)=0$. Then
+\[
+\avg_{B_r(x_0)}h\le\nu\,v(r)\,\frac{kL}6 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\rho$ be the distance from $x_0$, let $\omega(\rho)=V_0v(\rho)=2\pi^2\int_0^\rho\sin^3$, and let $G=G(\rho)$ be the function with $G=0$ for $\rho\ge r$ and
+\[
+G'(\rho)=\frac{\omega(\rho)-\omega(r)}{2\pi^2\sin^3\rho}\le0\qquad(0<\rho<r).
+\]
+On the unit sphere it satisfies $\Delta G=1_{B_r}-\omega(r)\delta_{x_0}$ for the unnormalised measure. On $M$ the Laplace comparison theorem gives $\Delta\rho\le3\cot\rho$, and $G'\le0$, so $\Delta G\ge1_{B_r}-\omega(r)\delta_{x_0}$. As $h(x_0)=0$, the unnormalised integral satisfies $\int_{B_r}h\le\int_Mh\,\Delta G=\int_MG\,\Delta h\le k\int_MG$. By Bishop's inequality $\int_MG$ is at most its value on the unit sphere, which is
+\[
+\int_0^r2\pi^2\sin^3s\int_0^s\frac{\omega(t)}{2\pi^2\sin^3t}\,dt\,ds .
+\]
+Here $\omega(t)\le2\pi^2\frac{\sin^4t}{4\cos t}$, as one sees by differentiating, so the inner integral is at most $-\frac14\log\cos s$. This is at most $\frac L4\cdot\frac{s^2}{r^2}$, because $-s^{-2}\log\cos s$ is increasing. The average of $s^2$ over $[0,r]$ with weight $\sin^3s$ is at most $\frac23r^2$, the average with weight~$s^3$. So the double integral is at most $\frac L6\,\omega(r)$. Divide by $V=V_0/\nu$.
+\end{proof}
+
+We also use two sharp inequalities that hold because $\Ric\ge3g$. The first is the Sobolev inequality of Ilias~\cite{Ilias},
+\begin{equation}\label{eq:sobolev}
+\norm f_4^2\le\tfrac12\norm{\nabla f}_2^2+\norm f_2^2 .
+\end{equation}
+The second is the Lévy--Gromov inequality~\cite{Gromov}: a domain of normalised volume $m$ has normalised perimeter at least $I(m)$, where $I(v(r))=\frac34\sin^3r$. For $m\le\frac12$ we have
+\begin{equation}\label{eq:iso}
+I(m)^4\ge\tfrac{81}{32}\,m^3,
+\end{equation}
+because with $x=\cos r\ge0$ this says $8(1+x)^6\ge(2+x)^3$. Of course $I(m)=I(1-m)$.
+
+\section{Proof of Theorem~\ref{thm:gap}}\label{sec:proof}
+
+We suppose that $\eta\le10^{-6}$ and derive a contradiction. Let $f=u^{1/3}$ and $A=\norm{f^2}_2=\norm f_4^2$. We have $\norm{f^3}_2=\sqrt6(1+\eta)$ by~\eqref{eq:eta}. Lemma~\ref{lem:f} and \eqref{eq:sobolev} give
+\begin{equation}\label{eq:chain}
+\avg_M f^5\ge\avg_M\varphi f^5\ge\tfrac3{\sqrt6}\bigl(\norm{\nabla f}_2^2+2\norm f_2^2\bigr)\ge\sqrt6\,A ,
+\end{equation}
+while $\avg_Mf^5\le\norm{f^3}_2\norm{f^2}_2=\sqrt6(1+\eta)A$. This shows $\eta\ge0$, which is Gursky's inequality.
+
+Let $c=\norm{f^3}_2/A$, $\psi=f/c$, $Q=\norm{\psi^2}_2$, $H=\avg_M\psi^2$ and $J=\avg_M\abs{\nabla \psi}^2$. Then $c^3Q=\sqrt6(1+\eta)$ and $\avg_M\psi^6=Q^2$.
+
+\begin{step}[Near constancy]\label{st:one}
+Expanding the square and using~\eqref{eq:chain}, we find
+\begin{equation}\label{eq:near}
+\avg_M(f^3-cf^2)^2\le12\eta(1+\eta),\qquad\text{that is,}\qquad\avg_M\psi^4(1-\psi)^2\le2\eta Q^2 .
+\end{equation}
+Lemma~\ref{lem:f} and $\avg_M\varphi f^5\le\sqrt6(1+\eta)A$ give
+\begin{equation}\label{eq:grad}
+J\le2(1+\eta)Q-2H .
+\end{equation}
+
+Let $x=\abs{\{\psi\le\frac35\}}$ and $m=\abs{\{\psi>\frac9{10}\}}$. On the layer $\{\frac35<\psi\le\frac9{10}\}$ we have $\psi^4(1-\psi)^2\ge\kappa\coloneqq0.006561$, so the layer has volume at most $2\eta Q^2/\kappa$. We split $\avg_M\psi^4$ at the levels $\frac35$, $\frac9{10}$ and $\frac{11}{10}$ and obtain
+\begin{equation}\label{eq:split}
+Q^2\le\Bigl(\frac{11}{10}\Bigr)^4\Bigl(m+\frac{2\eta Q^2}\kappa\Bigr)+\frac{2\eta Q^2}{(2/5)^2}+\frac{2\eta Q^2}{(1/10)^2},
+\end{equation}
+hence $Q^2\le1.47\,m$.
+
+\emph{We claim that $m\ge\frac12$.} By the coarea formula and the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:coarea}
+\int_{3/5}^{9/10}\operatorname{Per}\{\psi>t\}\,dt=\int_{\{3/5<\psi<9/10\}}\abs{\nabla \psi}\le\Bigl(\frac{2\eta Q^2\,J}{\kappa}\Bigr)^{1/2}.
+\end{equation}
+Suppose that $m<\frac12$. For $t$ in this interval, $\abs{\{\psi>t\}}$ lies between $m$ and $m+2\eta Q^2/\kappa$. So this number or its complement to $1$ is at most $\frac12$ and at least $m'\coloneqq m-2\eta Q^2/\kappa$. By \eqref{eq:iso} and~\eqref{eq:coarea},
+\begin{equation}\label{eq:isosmall}
+\frac{81}{32}\Bigl(\frac3{10}\Bigr)^4m'^3\le\Bigl(\frac{2\eta Q^2\,J}\kappa\Bigr)^2 .
+\end{equation}
+Here $m'\ge0.999\,m$ and $J\le2.1\,Q$, so the right side is at most $10^{-6}(Q^2)^3\le10^{-6}(1.47\,m)^3$. The left side is more than $0.02\,m^3$. This is a contradiction, since $m>0$.
+
+So $m\ge\frac12$. Then $x\le\abs{\{\psi\le t\}}\le\frac12$ for $\frac35\le t<\frac9{10}$, and in the same way
+\begin{equation}\label{eq:isolarge}
+\frac{81}{32}\Bigl(\frac3{10}\Bigr)^4x^3\le\Bigl(\frac{2\eta Q^2\,J}\kappa\Bigr)^2 .
+\end{equation}
+Next we compare $\psi^2$ and $\psi^3$ with~$1$. For $\psi\ge\frac35$ we have $\abs{\psi^2-1}\le\frac{40}9\psi^2\abs{\psi-1}$ and $\abs{\psi^3-1}\le\frac{49}9\psi^2\abs{\psi-1}$, and for $\psi\le\frac35$ both are at most~$1$. So~\eqref{eq:near} gives
+\begin{gather}
+(Q-1)^2+2(Q-H)=\avg_M(\psi^2-1)^2\le\tfrac{3200}{81}\eta Q^2+x,\label{eq:sq}\\
+(Q-1)^2+2Q(1-\mu)=\avg_M(\psi^3-1)^2\le\tfrac{4802}{81}\eta Q^2+x,\qquad\mu\coloneqq\frac1Q\avg_M\psi^3.\label{eq:cube}
+\end{gather}
+From \eqref{eq:grad} and~\eqref{eq:sq} we get $(Q-1)^2+J\le2\eta Q+\frac{3200}{81}\eta Q^2+x$. We insert this bound for $J$ into~\eqref{eq:isolarge}. Starting from $Q^2\le1.47$ and using the inequality twice, we obtain
+\begin{equation}\label{eq:xQ}
+x\le3\cdot10^{-5},\qquad\abs{Q-1}\le0.0086 .
+\end{equation}
+
+Let $S=\avg_M(u-\sqrt6)^2$. Since $u=c^3\psi^3$, we have $S=6\eta^2+12(1+\eta)(1-\mu)$, and \eqref{eq:cube} yields
+\begin{equation}\label{eq:S}
+S\le6\eta^2+\frac{6(1+\eta)}Q\Bigl(\frac{4802}{81}\eta Q^2+x\Bigr)\le5.5\cdot10^{-4}.
+\end{equation}
+\end{step}
+
+\begin{step}[A bound for $\Wp$]\label{st:two}
+Let $U=\max u$, attained at~$x_0$. By~\eqref{eq:eta}, $U\ge\sqrt6$. The function $h=U-u$ is nonnegative, vanishes at $x_0$, and satisfies $\Delta h\le\sqrt6u^2-6u\le\sqrt6\,U(U-\sqrt6)$ by~\eqref{eq:u}. Let $0<L\le\frac12$ with $\nu UL\le\sqrt6$. Lemma~\ref{lem:mean} gives
+\[
+\avg_{B_r(x_0)}(u-\sqrt6)\ge(U-\sqrt6)\bigl(\abs{B_r(x_0)}-\nu v(r)\,UL/\sqrt6\bigr)\ge0 .
+\]
+The square of the left side is at most $\abs{B_r(x_0)}\,S$. For $\beta\ge b\ge0$ the function $(\beta-b)^2/\beta$ increases with $\beta$, so we may replace $\abs{B_r(x_0)}$ by its lower bound $v(r)$. By~\eqref{eq:cap},
+\begin{equation}\label{eq:meanU}
+\tfrac34L^2\bigl(1-\tfrac43L\bigr)(U-\sqrt6)^2\Bigl(1-\frac{\nu UL}{\sqrt6}\Bigr)^2\le S .
+\end{equation}
+Take $L=\sqrt6/(2\nu U)$, which is at most~$\frac16$. Then $\frac7{32}(U-\sqrt6)^2\le S\nu^2U^2$, so $U-\sqrt6\le0.1505\,U$ and
+\[
+U\le2.9 .
+\]
+\end{step}
+
+\begin{step}[A bound for $\nabla\Wp$]\label{st:three}
+Integrating the second formula in~\eqref{eq:weitz}, we get
+\begin{equation}\label{eq:I}
+\begin{split}
+\avg_Mw&=\avg_M(18\det\Wp-6u^2)\le\sqrt6\avg_Mu^2(u-\sqrt6)\\
+&\le\sqrt6\,US+3S+36\eta+18\eta^2\le5.6\cdot10^{-3}.
+\end{split}
+\end{equation}
+Here we used $u^2(u-\sqrt6)=(u-\sqrt6)^2(u+\sqrt6)+6(u-\sqrt6)$ and $2\sqrt6\avg_M(u-\sqrt6)=6(2\eta+\eta^2)-S$. Let $Z=\max w$, attained at~$x_1$, and let $k\ge2(\alpha U-3)$. By Lemma~\ref{lem:bochner}, $h=Z-w$ satisfies $\Delta h\le kZ$. As before, Lemma~\ref{lem:mean} and~\eqref{eq:cap} give
+\begin{equation}\label{eq:meanM}
+\tfrac34L^2\bigl(1-\tfrac43L\bigr)\,Z\Bigl(1-\frac{\nu kL}6\Bigr)\le\avg_Mw\qquad(0<L\le\tfrac12).
+\end{equation}
+We may take $k=48.6$. With $L=0.0274$ this gives
+\[
+Z\le31 .
+\]
+\end{step}
+
+\begin{step}[The topological obstruction]\label{st:four}
+\emph{There is a point $x_2$ where the largest eigenvalue of $\Wp$ is not simple.} Otherwise the eigenvectors form a line subbundle of~$\Lambda^+$. It is trivial because $H^1(M;\Z/2)=0$, so $\Lambda^+$ has a nowhere vanishing section and $M$ has an almost complex structure. Then $c_1^2=2\chi(M)+3\tau(M)=4$, which contradicts $H^2(M;\Z)=0$.
+
+By Lemma~\ref{lem:algebra}\ref{it:double}, $\dist(\Wp,\OO)\ge3/\sqrt2$ at $x_2$. The set $\OO$ is invariant under parallel transport, so $\dist(\Wp,\OO)$ has the Lipschitz constant $\sqrt Z$. We put $R=3/\sqrt{2Z}$, use $\abs{B_\rho(x_2)}\ge v(\rho)$ and $\sin^3\rho\ge\rho^3(1-\frac12\rho^2)$, and find
+\begin{equation}\label{eq:lower}
+\avg_M\dist(\Wp,\OO)^2\ge\frac34\int_0^R\Bigl(\frac3{\sqrt2}-\sqrt Z\rho\Bigr)^2\sin^3\rho\,d\rho\ge\frac{729}{640Z^2}\Bigl(1-\frac{45}{56Z}\Bigr).
+\end{equation}
+The outer inequality also holds with $Z$ replaced by any number that is at least $Z$ and at least~$1$. With $31$ the right side is more than $1.15\cdot10^{-3}$.
+\end{step}
+
+\begin{step}[Conclusion]\label{st:five}
+By~\eqref{eq:chain}, $\avg_M(1-\varphi)f^5\le\sqrt6\,\eta A$. On $\{\psi\ge\frac35\}$ we have $f^2\ge\frac9{25}c^2$, and $A=c^2Q$. Elsewhere $u=c^3\psi^3\le\frac{27}{125}c^3$. So
+\[
+\avg_Mu(1-\varphi)\le\frac{25}9\sqrt6\,\eta Q+\frac{54}{125}\,c^3x .
+\]
+By Lemma~\ref{lem:algebra}\ref{it:dist},
+\begin{equation}\label{eq:upper}
+\avg_M\dist(\Wp,\OO)^2\le S+\frac{25}3\eta Q+\frac{162}{125}\cdot\frac{(1+\eta)x}Q\le6\cdot10^{-4}.
+\end{equation}
+This contradicts~\eqref{eq:lower}. Hence $\eta>10^{-6}$, and Theorem~\ref{thm:gap} is proved.\qed
+\end{step}
+
+\begin{remark}
+The two sides of the last comparison differ by a factor of about~$1.9$, so the constant could be improved slightly without new ideas. The method cannot give a sharp bound. It only shows that $\Wp$ cannot be close to a parallel model.
+\end{remark}
+
+\section{Compactness}\label{sec:compact}
+
+We prove Theorem~\ref{thm:compact}. Let $g_i$ be metrics with $\Ric(g_i)=3g_i$ and $\Vol(g_i)\ge v$ on homology $4$-spheres $M_i$. By Myers' theorem the diameters are at most~$\pi$, and by the Gauss--Bonnet formula the curvatures are bounded in~$L^2$.
+
+\emph{The curvatures are uniformly bounded.} Otherwise we rescale at points of maximal curvature. A subsequence converges to a complete Ricci-flat manifold $X$ that is not flat, has Euclidean volume growth and curvature in~$L^2$. By Bando, Kasue and Nakajima~\cite{BKN} it is ALE, with one end modelled on $\R^4/\Gamma$ for a finite group $\Gamma\subset SO(4)$ that acts freely on~$S^3$. If $\Gamma=1$, then $X$ is flat by the Bishop--Gromov theorem, so $\Gamma\ne1$. A compact core $K$ of $X$ with boundary $Y=S^3/\Gamma$ embeds in some~$M_i$.
+
+Let $K'$ be the closure of $M_i\setminus K$. The Mayer--Vietoris sequence shows that $K$ and $K'$ have the rational homology of a point and that $H_1(Y)\cong H_1(K)\oplus H_1(K')$. By duality $H_1(K)\cong H^2(K')\cong H_1(K')$, so $H_1(Y)\cong G\oplus G$ for some finite group~$G$; this is an argument of Hantzsche~\cite{Hantzsche}. We go through the list of finite groups that act freely and orthogonally on $S^3$ \cite{Milnor,Wolf}. The abelianisation of a product with a cyclic group of coprime order $m>1$ is not of the form $G\oplus G$, and neither are those of the cyclic groups ($\Z/n$), the binary dihedral groups of order $4n$ with $n$ odd ($\Z/4$), the binary tetrahedral and octahedral groups ($\Z/3$, $\Z/2$), and the groups $D'_{2^k(2n+1)}$ and $T'_{8\cdot3^k}$ ($\Z/2^k$, $\Z/3^k$). This leaves the binary dihedral groups of order $8j$ and the binary icosahedral group. Up to conjugation in $O(4)$ they lie in~$SU(2)$.
+
+Nakajima's inequality \cite[Theorem~4.2]{Nakajima} for Ricci-flat ALE spaces says
+\begin{equation}\label{eq:nakajima}
+2\Bigl(\chi(X)-\frac1{\abs\Gamma}\Bigr)\ge3\,\abs{\tau(X)-\eta_{\mathrm{sig}}(Y)} ,
+\end{equation}
+where $\eta_{\mathrm{sig}}(Y)$ depends only on~$Y$. In our case $\chi(X)=1$ and $\tau(X)=0$. To find $\eta_{\mathrm{sig}}(Y)$ we use Kronheimer's hyperkähler ALE spaces~\cite{Kronheimer}. For $\Gamma\subset SU(2)$ of Dynkin rank $r$ they have $\chi=r+1$ and $\abs\tau=r$, and equality holds in~\eqref{eq:nakajima}. Hence $3\abs{\eta_{\mathrm{sig}}(Y)}=r-2+2/\abs\Gamma$, and~\eqref{eq:nakajima} becomes
+\[
+2-\frac2{\abs\Gamma}\ge r-2+\frac2{\abs\Gamma},
+\]
+so $r<4$. But the binary dihedral group of order $8j$ has type $D_{2j+2}$, and the binary icosahedral group has type~$E_8$. This is a contradiction.
+
+\emph{Conclusion.} With bounded curvature, bounded diameter and volume at least $v$, a subsequence converges smoothly \cite{Anderson}, and the limit is diffeomorphic to $M_i$ for large~$i$. So the set in Theorem~\ref{thm:compact} is compact, and only finitely many diffeomorphism types occur. Near a given metric $g$, the metrics with $\Ric=3g$ form, up to diffeomorphism, a real analytic subset of a finite-dimensional manifold~\cite{Koiso}. They are critical points of $\int(R-6)$, whose value at them is $6\Vol$. So the volume is locally constant, and by compactness it takes only finitely many values that are at least~$v$.
+
+If there is a non-round metric of volume $v$ on $M$, then the volumes of non-round metrics that are at least $v$ form a finite nonempty set, which has a largest element.\qed
+
+\section{Volumes of the known examples: heuristics and numerics}\label{sec:examples}
+
+This section contains no proofs. We work out what the volumes in a family of examples should be, and we compare the result with a numerical solution of the Einstein equation.
+
+\subsection{The family}\label{sec:family}
+The metrics
+\[
+dt^2+\sum_{i=1}^3a_i(t)^2dx_i^2,\qquad a_i=c_i\sin^{1/3}(3t)\tan^{\alpha_i}\bigl(\tfrac{3t}2\bigr),\qquad(\alpha_1,\alpha_2,\alpha_3)=\bigl(\tfrac23,-\tfrac13,-\tfrac13\bigr),
+\]
+satisfy $\Ric=3g$. They close up smoothly at $t=0$, where the circle in direction $x_1$ collapses, if this circle has length $2\pi a_1(t)$ with $a_1'(0)=1$. We call such a piece with $0\le t\le T$ a \emph{cap}.
+
+In~\cite{LTYZ,LiSun} two caps are joined along their flat boundaries, and a truncated Riemannian Kerr space with a half-turn at infinity is glued in at the joint. The following description is our reading of this construction. Let $v_1,v_2$ be orthogonal vectors of the same length $\ell$ in the plane, and let $\mathcal L_{p,q}$ be the lattice generated by $v_1$, $v_2$ and $\frac1p(v_1+qv_2)$, with $q$ prime to~$p$. The common boundary of the caps is the flat manifold $(\R^2\times\R)/\langle\mathcal L_{p,q},\gamma\rangle$, where $\gamma$ is a half-turn of $\R^2$ combined with a translation by~$b$ along~$\R$. In the first cap the direction $v_1$ collapses, in the second the direction $v_2$. The Kerr space replaces a neighbourhood of a closed geodesic in the class of~$\gamma$. The resulting $4$-manifold has Euler characteristic~$2$. Its fundamental group is $\mathcal L_{p,q}$ modulo $v_1$, $v_2$ and $2\mathcal L_{p,q}$, so it is trivial exactly if $p$ is odd. The existence theorems in~\cite{LTYZ,LiSun} concern large~$p$.
+
+\subsection{The leading term}
+Balancing the second fundamental forms $\diag(\cos3T+2,\cos3T-1,\cos3T-1)/\sin3T$ of the two caps against the mass of the Kerr space requires
+\[
+\cos3T=\tfrac14,\qquad\ell^2=\frac{4\pi^2}{3\cdot5^{1/3}},\qquad b=\Bigl(1+\frac{\sqrt3}2\Bigr)\,2\sqrt{\tfrac35}\;\frac{\ell^2}p .
+\]
+The first equation gives $2T=\frac43\arctan\sqrt{3/5}$, which is the length found in~\cite{LiSun}. Adding up the volume of the caps, we get
+\begin{equation}\label{eq:leading}
+\frac{V}{V_0}\approx\frac{4\pi^2(2+\sqrt3)}{15\cdot5^{2/3}}\cdot\frac1{p^2}\approx\frac{3.359}{p^2}\qquad(p\to\infty).
+\end{equation}
+So the volume decreases quickly with~$p$, and the largest candidate on $S^4$ other than $p=1$ is $p=3$.
+
+\subsection{Corrections for small \texorpdfstring{$p$}{p}}
+Einstein metrics are critical points of the total scalar curvature, so the first correction to~\eqref{eq:leading} is given by the interaction energy of the lattice of Kerr sources. Let $K(\mathcal L_{p,q})$ be the sum of $1/\abs v$ over $0\ne v\in\mathcal L_{p,q}$, scaled to covolume~$1$ and regularised by subtracting the potential of a uniform density. Then
+\[
+\frac{V}{V_0}=\frac{3.359}{p^2}\Bigl(1+\frac{0.342\,K(\mathcal L_{p,q})}{\sqrt p}+O(p^{-1})\Bigr),\qquad K=-3.900\text{ for a square lattice}.
+\]
+For small $p$ this is not enough. We use the interpolation
+\begin{equation}\label{eq:interpolation}
+\frac{V}{V_0}\approx\frac{3.359}{p^2}\Bigl(1-0.342\,K\,p^{-1/2}+\beta_2\,p^{-1}+\beta_3\,p^{-3/2}\Bigr)^{-1}
+\end{equation}
+and choose $\beta_2=1.459$, $\beta_3=-0.434$ so that it is exact for $p=1$ and $p=2$. Here we assume that $p=1$ is the round sphere, with $V=V_0$, and that $p=2$ is the quotient of $S^2\times S^2$ by a free involution, with $V=\frac13V_0$. Both have the right topology and the right circle action. A check on this assumption is that the formula with $\beta_2$ fitted to $p=1$ alone and $\beta_3=0$ gives $0.342$ instead of $\frac13$ for $p=2$. For $p=3$ the interpolation gives $0.173$ and for $(p,q)=(5,2)$ it gives~$0.073$.
+
+\subsection{Numerical solution}
+All these metrics are invariant under a circle action. We write $g=\bar g+N^2(d\tau+\omega)^2$ and replace $\omega$ by a twist potential. The Einstein equation becomes a system on the $3$-dimensional orbit space, with a variational principle. We discretise it by Regge calculus~\cite{Regge}, with piecewise linear functions for $N$ and the potential, and look for critical points by a regularised Newton method. The action of a critical point is $6V$ up to a constant factor. We report the volume computed from the action, because near a critical point errors of the solution affect it only to second order. Table~\ref{tab:numerics} shows the iterate with the smallest residual for each mesh.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Case & mesh & residual & $V/V_0$ (action) & $V/V_0$ (direct) & expected\\
+\midrule
+$p=1$ & $12^2\times8$ & 6.16 & 0.998 & 0.866 & 1\\
+ & $24^2\times16$ & 1.75 & 1.001 & 0.933 & 1\\
+\addlinespace
+$p=2$ & $16^2\times8$ & 0.67 & 0.322 & 0.258 & 0.333\\
+ & $24^2\times12$ & 0.96 & 0.330 & 0.266 & 0.333\\
+ & $32^2\times16$ & 0.58 & 0.333 & 0.286 & 0.333\\
+\addlinespace
+$p=3$ & $24^2\times8$ & 0.33 & 0.164 & 0.135 & 0.173\\
+ & $24^2\times12$ & 0.73 & 0.170 & 0.139 & 0.173\\
+ & $36^2\times16$ & 0.43 & 0.163 & 0.144 & 0.173\\
+\addlinespace
+$(p,q)=(5,2)$ & $40^2\times8$ & 4.25 & 0.079 & 0.064 & 0.073\\
+ & $40^2\times12$ & 0.26 & 0.068 & 0.063 & 0.073\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{Numerical results. A mesh $n^2\times k$ has $n$ points on each circle of the torus and $k$ layers. For $p=1$ the iteration starts at the exact metric, in all other cases at a glued metric. The last column is the exact value for $p\le2$ and the value of~\eqref{eq:interpolation} for $p\ge3$.}\label{tab:numerics}
+\end{table}
+
+The table has clear limits. The residual does not tend to zero, because the discrete equations have many almost flat directions. On finer meshes the values still drift slowly, and the coarser run for $p=5$ did not converge. The direct volume is lower than the volume from the action, also in the cases where the answer is known. From the spread of the values we would guess that the metric with $p=3$, if it exists, has volume between $0.16V_0$ and $0.175V_0$.
+
+\section{What was verified by computer}\label{sec:checks}
+
+The programs are available in the repository
+\begin{center}\url{https://github.com/shaolunzheng/einstein-s4}.\end{center}
+
+\begin{itemize}
+\item \emph{Theorem~\ref{thm:gap}, numerical part.} The step from the inequalities to the result is formalised in Lean~4. The hypotheses are $\eta\ge0$, \eqref{eq:grad}, \eqref{eq:split}, \eqref{eq:isosmall}, \eqref{eq:isolarge}, \eqref{eq:sq}, the first inequalities in \eqref{eq:S} and~\eqref{eq:upper}, \eqref{eq:meanU}, the inequality between $\avg_Mw$ and the second line of~\eqref{eq:I}, \eqref{eq:meanM}, and~\eqref{eq:lower}. The conclusion is the bound in Theorem~\ref{thm:gap}. \emph{The hypotheses themselves are not formalised}, because they need Riemannian geometry that is not available in Mathlib.
+\item \emph{Lemmas.} The algebraic parts of Lemmas~\ref{lem:algebra} and~\ref{lem:bochner}, the inequalities \eqref{eq:cap} and~\eqref{eq:iso}, and the arithmetic of the bubble exclusion in Section~\ref{sec:compact} are also proved in Lean.
+\item \emph{Formulas.} The identities behind Section~\ref{sec:formulas}, including the Bochner formula in the proof of Lemma~\ref{lem:bochner}, were tested by automatic differentiation on three Einstein metrics with non-parallel Weyl curvature: a metric with a torus symmetry whose $\Wp$ has three different eigenvalues, the Euclidean Kerr--de~Sitter metric, and the Page metric. On the Page metric Lemma~\ref{lem:f} is an equality, and this was confirmed to eight digits. The manipulations of integrals in Section~\ref{sec:proof} were tested on random data.
+\end{itemize}
+
+These tests support the argument but do not prove it. Lemmas~\ref{lem:f}, \ref{lem:bochner} and~\ref{lem:mean}, the derivation of the listed inequalities, and Section~\ref{sec:compact} were proved by hand only.
+
+\section{Open questions}
+
+\begin{question}
+Is there an Einstein metric on $S^4$ for $p=3$ in the family of Section~\ref{sec:family}? A computer-assisted proof would need a much more accurate numerical solution than the one given here.
+\end{question}
+
+\begin{question}
+What is the largest volume of a non-round metric on $S^4$ with $\Ric(g)=3g$? Is there an upper bound that is substantially smaller than $\frac13V_0$, for instance $\frac14V_0$?
+\end{question}
+
+\begin{thebibliography}{99}
+
+\bibitem{AES}
+K.~Akutagawa, H.~Endo and H.~Seshadri, \emph{A gap theorem for positive Einstein metrics on the four-sphere}, Math. Ann. \textbf{373} (2019), 1329--1339, \href{https://arxiv.org/abs/1801.10305}{arXiv:1801.10305}.
+
+\bibitem{Anderson}
+M.~T. Anderson, \emph{Ricci curvature bounds and Einstein metrics on compact manifolds}, J. Amer. Math. Soc. \textbf{2} (1989), 455--490.
+
+\bibitem{BKN}
+S.~Bando, A.~Kasue and H.~Nakajima, \emph{On a construction of coordinates at infinity on manifolds with fast curvature decay and maximal volume growth}, Invent. Math. \textbf{97} (1989), 313--349.
+
+\bibitem{Derdzinski}
+A.~Derdziński, \emph{Self-dual Kähler manifolds and Einstein manifolds of dimension four}, Compositio Math. \textbf{49} (1983), 405--433.
+
+\bibitem{Gromov}
+M.~Gromov, \emph{Metric structures for Riemannian and non-Riemannian spaces}, Birkhäuser, Boston, 1999, Appendix~C.
+
+\bibitem{Gursky}
+M.~J. Gursky, \emph{Four-manifolds with $\delta W^+=0$ and Einstein constants of the sphere}, Math. Ann. \textbf{318} (2000), 417--431.
+
+\bibitem{GL}
+M.~J. Gursky and C.~LeBrun, \emph{On Einstein manifolds of positive sectional curvature}, Ann. Global Anal. Geom. \textbf{17} (1999), 315--328.
+
+\bibitem{GM}
+M.~J. Gursky and A.~Malchiodi, \emph{Mass and volume of four-dimensional Einstein metrics}, preprint, 2025, \href{https://arxiv.org/abs/2512.07257}{arXiv:2512.07257}.
+
+\bibitem{Hantzsche}
+W.~Hantzsche, \emph{Einlagerung von Mannigfaltigkeiten in euklidische Räume}, Math. Z. \textbf{43} (1938), 38--58.
+
+\bibitem{Ilias}
+S.~Ilias, \emph{Constantes explicites pour les inégalités de Sobolev sur les variétés riemanniennes compactes}, Ann. Inst. Fourier \textbf{33} (1983), no.~2, 151--165.
+
+\bibitem{Koiso}
+N.~Koiso, \emph{Einstein metrics and complex structures}, Invent. Math. \textbf{73} (1983), 71--106.
+
+\bibitem{Kronheimer}
+P.~B. Kronheimer, \emph{The construction of ALE spaces as hyper-Kähler quotients}, J. Differential Geom. \textbf{29} (1989), 665--683.
+
+\bibitem{Lai}
+M.~Lai, \emph{Normalized Weyl energy and the differential topology of four-manifolds}, preprint, 2026, \href{https://arxiv.org/abs/2611.30761}{arXiv:2611.30761}.
+
+\bibitem{HLiu}
+H.~Liu, \emph{Compactness theorems on hyperkähler $4$-manifolds}, PhD thesis, University of California, Berkeley, 2023, \href{https://escholarship.org/uc/item/56z9k1fg}{escholarship.org/uc/item/56z9k1fg}.
+
+\bibitem{LiSun}
+M.~Li and S.~Sun, \emph{Einstein metrics on the four-sphere from Kerr}, preprint, 2026, \href{https://arxiv.org/abs/2612.45232}{arXiv:2612.45232}.
+
+\bibitem{LTYZ}
+T.~Liu, H.~Tan, W.~Yan and W.~Zhang, \emph{Positive Einstein metrics on spheres}, preprint, 2026, \href{https://arxiv.org/abs/2612.45148}{arXiv:2612.45148}.
+
+\bibitem{Loren}
+J.~Loren, \emph{Sharp Yamabe bounds for spherical three-space forms via four-dimensional Poincaré--Einstein compactness}, preprint, 2026, \href{https://arxiv.org/abs/2610.18793}{arXiv:2610.18793}.
+
+\bibitem{Milnor}
+J.~Milnor, \emph{Groups which act on $S^n$ without fixed points}, Amer. J. Math. \textbf{79} (1957), 623--630.
+
+\bibitem{Nakajima}
+H.~Nakajima, \emph{Self-duality of ALE Ricci-flat $4$-manifolds and positive mass theorem}, in: Recent Topics in Differential and Analytic Geometry, Adv. Stud. Pure Math. \textbf{18-I}, Academic Press, 1990, 385--396.
+
+\bibitem{Regge}
+T.~Regge, \emph{General relativity without coordinates}, Nuovo Cimento \textbf{19} (1961), 558--571.
+
+\bibitem{Wolf}
+J.~A. Wolf, \emph{Spaces of constant curvature}, 6th ed., AMS Chelsea Publishing, Providence, RI, 2011.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+case 1,0,12,8,2 unknowns 2315
+  step   0  residual 63.962  volume (action) 1.0084  volume (direct) 0.8212     0 s
+  step  10  residual 6.646  volume (action) 0.9980  volume (direct) 0.8635     2 s
+  step  20  residual 6.339  volume (action) 0.9981  volume (direct) 0.8646     3 s
+  step  30  residual 6.162  volume (action) 0.9981  volume (direct) 0.8661     4 s
+ROW 1,0,12,8,2     residual 6.162  volume (action) 0.9981  volume (direct) 0.8661  at step 30
+case 1,0,24,16,4 unknowns 19535
+  step   0  residual 14.879  volume (action) 0.9916  volume (direct) 0.9436     0 s
+  step  10  residual 2.261  volume (action) 0.9999  volume (direct) 0.9391    29 s
+  step  20  residual 1.926  volume (action) 1.0003  volume (direct) 0.9356    57 s
+  step  30  residual 1.754  volume (action) 1.0007  volume (direct) 0.9330    81 s
+ROW 1,0,24,16,4    residual 1.754  volume (action) 1.0007  volume (direct) 0.9330  at step 30

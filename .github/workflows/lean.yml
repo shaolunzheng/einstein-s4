@@ -1,0 +1,25 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Builds the project on top of the precompiled Mathlib, replays the proofs through the
+      # kernel, and fails if a proof is incomplete or uses an axiom beyond Lean's three standard ones.
+      - uses: leanprover/lean-action@v1
+        env:
+          LEAN_NUM_THREADS: "1" # the kernel replay loads Mathlib once per thread
+        with:
+          lake-package-directory: lean
+          leanchecker: true
+          axiom-audit: true
