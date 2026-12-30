@@ -1,4 +1,4 @@
-"""Numerical tests of the formulas used in the proof of Theorem 1. Needs numpy and sympy.
+"""Numerical tests of the formulas in Sections 2 and 3. Needs numpy and sympy.
 
 These tests cannot replace the proofs. They are meant to catch wrong signs and constants.
 """
@@ -150,7 +150,7 @@ for trial in range(3000):
         print("      failing:", [i for i, t in enumerate(tests) if not t])
 results.append(ok("integral identities and inequalities of Section 3 on random data", bad == 0))
 
-# Section 4: eta invariants of S^3/Gamma, Gamma in SU(2), from the rotation angles
+# Section 6: eta invariants of S^3/Gamma, Gamma in SU(2), from the rotation angles
 dihedral = lambda n: [np.pi * k / n for k in range(1, 2 * n)] + [np.pi / 2] * (2 * n)
 icosa = ([np.pi] + [np.pi / 5] * 12 + [2 * np.pi / 5] * 12 + [3 * np.pi / 5] * 12 + [4 * np.pi / 5] * 12
          + [np.pi / 3] * 20 + [2 * np.pi / 3] * 20 + [np.pi / 2] * 30)

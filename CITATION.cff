@@ -1,15 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "An explicit volume gap for Einstein metrics on the 4-sphere"
+title: "An explicit gap theorem for Einstein 4-manifolds"
 abstract: "Results found by Claude, an AI model made by Anthropic. Not peer reviewed."
 authors:
   - family-names: Zheng
     given-names: Shaolun
-date-released: "2026-12-29"
-version: "0.1.0"
+date-released: "2026-12-30"
+version: "0.2.0"
 url: "https://github.com/shaolunzheng/einstein-s4"
 keywords:
   - Einstein metric
-  - 4-sphere
+  - 4-manifold
+  - Kähler-Einstein metric
   - volume
   - Weyl curvature
